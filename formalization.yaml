@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Elementary Real-Rootedness and Sharp Discriminant Bound for Matroid Z-Polynomials in Rank <= 4"
+  description: >-
+    Completely elementary, Hodge-theory-free Lean 4 formalization proving that the Z-polynomial
+    Z_M(t) of every finite matroid M of rank r <= 4 is real-rooted with all roots strictly negative
+    (resolving Proudfoot-Xu-Young Conjecture 5.1 unconditionally for all matroids of rank <= 4).
+    At rank 4, the formalization proves an elementary zero-Hodge proof of gamma-positivity
+    gamma_2(M) = z_2(M) - 2 z_1(M) + 2 >= 0 (complementing the intersection-cohomology proof of
+    Ferroni-Matherne-Stevens-Vecchi, arXiv:2212.03190), the rank-3 disjoint line-pair bound
+    p_1(N) >= 2(W_2(N) - W_1(N)) for all simple rank-3 N != U_{3,4}, and the sharp rank-4
+    discriminant bound Delta_4(M) = z_1(M)^2 - 4(z_2(M) - 2) >= 0 with exact equality
+    characterization Delta_4(M) = 0 <-> si(M) ~= U_{2,a} (+) U_{2,a} and strict connected gap
+    Delta_4(M) >= 8.
+  authors:
+    - "Jacob (@Jac0xb)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jacob (@Jac0xb)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05C31"]
+
+sources:
+  - title: "Elementary Proof of Real-Rootedness of the Z-Polynomial for All Matroids of Rank at Most Four"
+    type: "original-proof"
+    relationship: "other"
+    note: "AI-assisted mathematical proof and Lean 4.35.0 formalization under human oversight."
+  - title: "The Kazhdan-Lusztig polynomial of a matroid"
+    authors: ["Ben Elias", "Nicholas Proudfoot", "Max Wakefield"]
+    year: 2016
+    location: "https://arxiv.org/abs/1412.7408"
+    type: "paper"
+    relationship: "background"
+    note: "Adv. Math. 299 (2016), 36-70."
+  - title: "The Z-polynomial of a matroid"
+    authors: ["Nicholas Proudfoot", "Yuan Xu", "Ben Young"]
+    year: 2018
+    location: "https://arxiv.org/abs/1706.05575"
+    type: "paper"
+    relationship: "background"
+    note: "Electron. J. Combin. 25(1) (2018), Paper No. 1.26. Introduced Z_M(t) and stated Conjecture 5.1 (real-rootedness)."
+  - title: "Singular Hodge theory for combinatorial geometries"
+    authors: ["Tom Braden", "June Huh", "Jacob P. Matherne", "Nicholas Proudfoot", "Botong Wang"]
+    location: "https://arxiv.org/abs/2010.06088"
+    type: "paper"
+    relationship: "background"
+    note: "J. Amer. Math. Soc., DOI 10.1090/jams/1083. Established non-negativity and unimodality of Z_M(t) via singular Hodge theory."
+  - title: "Hilbert-Poincare series of matroid Chow rings and intersection cohomology"
+    authors: ["Luis Ferroni", "Jacob P. Matherne", "Matthew Stevens", "Lorenzo Vecchi"]
+    year: 2024
+    location: "https://arxiv.org/abs/2212.03190"
+    type: "paper"
+    relationship: "background"
+    note: "Adv. Math. 449 (2024), Paper No. 109733. Established gamma-positivity of Z_M(t) for all matroids via intersection cohomology; the present work gives an elementary zero-Hodge proof of gamma_2(M) >= 0 at rank 4 alongside the new sharp discriminant theorem Delta_4(M) >= 0 and complete real-rootedness in rank <= 4."
+  - title: "Real-rootedness of the Z-polynomials of sparse paving matroids and strict interlacing for uniform matroids"
+    authors: ["Matthew H. Y. Xie", "Philip B. Zhang"]
+    year: 2026
+    location: "https://arxiv.org/abs/2609.07636"
+    type: "paper"
+    relationship: "background"
+    note: "Proved real-rootedness of Z_M(t) for all sparse paving matroids."
+  - title: "Condensed configurations and valuative matroid invariants"
+    authors: ["Jens Niklas Eberhardt"]
+    year: 2026
+    location: "https://arxiv.org/abs/2609.20903"
+    type: "paper"
+    relationship: "background"
+    note: "Disproved Proudfoot-Xu-Young Conjecture 5.1 in general at rank 12 via the extended binary Golay matroid G_24."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete end-to-end formalization from the canonical Whitney-Oxley rank axioms (matching
+    ZmRank5 and ZmRank6 byte-for-byte): lattice of flats, closure operator, Mobius function,
+    characteristic polynomial, Kazhdan-Lusztig polynomial P_M(t), Z-polynomial Z_M(t),
+    palindromicity t^r Z_M(t^{-1}) = Z_M(t), contraction/simplification transport, elementary
+    rank-4 gamma-positivity gamma_2(M) >= 0, rank-3 disjoint line-pair lower bound
+    p_1(N) >= 2(W_2(N) - W_1(N)) for N != U_{3,4}, sharp rank-4 discriminant theorem
+    Delta_4(M) >= 0 with equality iff si(M) ~= U_{2,a} (+) U_{2,a} and connected gap
+    Delta_4(M) >= 8, explicit calibrations on U_{2,3} (+) U_{2,3} (Delta_4 = 0) and U_{4,5}
+    (Delta_4 = 28), and full splitting over R into negative real linear factors for all finite
+    matroids of rank <= 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted (LLM)"]
+      framework: "Automated theorem proving workflow"
+      tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
+  notes: >-
+    Formalized in Lean 4.35.0 with Mathlib (11 Lean solution modules, 9,533L; 12 .lean files,
+    9,736L total including Challenge.lean 203L; 0 sorry outside Challenge.lean, 0 native_decide,
+    0 set_option). Built cleanly via `lake build` (1808 jobs, exit 0, 0 errors, 0 warnings outside
+    Challenge.lean) and verified by `lake comparator --paranoid` across all 6 kernels (`Lean paranoid`,
+    `lean4lean` [19,554 decls], `nanoda`, `con-leche` [19,557 decls, `--verified`], `con-ron`
+    [19,557 decls, `--verified`], `Lean default`) with axioms strictly in
+    `{propext, Quot.sound, Classical.choice}`.
+
+fidelity:
+  divergences: >-
+    Definitions of FinMatroid, flats, mu, charPoly, klPoly, and zPoly match ZmRank5 and ZmRank6
+    Challenge.lean byte-for-byte. By summing over the interval [botFlat, univ], zPoly defines the
+    lattice-of-flats Z-polynomial Z_{L(M)}(t) = Z_{si(M)}(t), which coincides identically with
+    Proudfoot-Xu-Young (2018) on all loopless matroids (where botFlat = empty) and strengthens
+    universal quantification to all finite matroids.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Jacob (@Jac0xb)"]
+  notes: >-
+    Full Lean v4.35.0 build (1,808 jobs, exit 0, 0 warnings outside Challenge.lean) and 6-kernel
+    `lake comparator --paranoid` accepted (`Your solution is okay!`; lean4lean 19,554 decls,
+    con-leche/con-ron 19,557 decls --verified, strictly [propext, Quot.sound, Classical.choice]).
+alignment:
+  namespace: "ZmRank4RealRoots"
+  statements:
+    - source: "Calibration 1 on U_{2,3} (+) U_{2,3}: Z_M(t) = (1 + 3t + t^2)^2 and Delta_4 = 0"
+      lean: "ZmRank4RealRoots.zPoly_u23_sum_u23_calibration"
+    - source: "Calibration 2 on U_{4,5}: Z_M(t) = 1 + 10t + 20t^2 + 10t^3 + t^4 and Delta_4 = 28"
+      lean: "ZmRank4RealRoots.zPoly_u45_calibration"
+    - source: "Lemma 4.1 (Rank-3 Disjoint Line-Pair Bound): p_1(N) >= 2(W_2(N) - W_1(N)) for simple rank-3 N != U_{3,4}"
+      lean: "ZmRank4RealRoots.rank3_p1_ge_two_excess"
+    - source: "Proposition 3.2 (Elementary Rank-4 gamma-Positivity): gamma_2(M) = z_2(M) - 2 z_1(M) + 2 >= 0"
+      lean: "ZmRank4RealRoots.zPoly_rank4_gamma2_nonneg"
+    - source: "Main Discriminant Theorem (Rank 4): Delta_4(M) >= 0, Delta_4(M) = 0 <-> si(M) ~= U_{2,a} (+) U_{2,a}, and connected -> Delta_4(M) >= 8"
+      lean: "ZmRank4RealRoots.zPoly_rank4_disc_nonneg"
+    - source: "Theorem 1 (Real-Rootedness of Z_M(t) in Rank <= 4): Z_M(t) splits over R into r linear factors with strictly negative real roots"
+      lean: "ZmRank4RealRoots.zPoly_realRooted_of_rank_le_four"
