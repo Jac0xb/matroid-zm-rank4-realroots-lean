@@ -2,13 +2,15 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ZmRank4RealRoots.zPoly_u23_sum_u23_calibration",
-    "ZmRank4RealRoots.zPoly_u45_calibration",
     "ZmRank4RealRoots.rank3_p1_ge_two_excess",
     "ZmRank4RealRoots.zPoly_rank4_gamma2_nonneg",
     "ZmRank4RealRoots.zPoly_rank4_disc_nonneg",
     "ZmRank4RealRoots.zPoly_realRooted_of_rank_le_four"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

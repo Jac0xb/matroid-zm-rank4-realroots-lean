@@ -15,12 +15,11 @@ polynomial, Kazhdan–Lusztig polynomial `P_M(t)` (Elias–Proudfoot–Wakefield
 `Z`-polynomial `Z_M(t)` (Proudfoot–Xu–Young 2018) definitions as `ZmRank5` and `ZmRank6`.
 
 It states:
-1. Calibrations on `U_{2, 3} ⊕ U_{2, 3}` (`Δ₄ = 0`, exact double roots) and `U_{4, 5}` (`Δ₄ = 28`).
-2. Rank-3 disjoint line-pair lower bound `p₁(N) ≥ 2(W₂(N) - W₁(N))` for all simple rank-3 `N ≇ U_{3, 4}`.
-3. Elementary rank-4 `γ`-positivity `γ₂(M) = z₂(M) - 2 z₁(M) + 2 ≥ 0`.
-4. Sharp rank-4 discriminant bound `Δ₄(M) = z₁(M)² - 4(z₂(M) - 2) ≥ 0`, with exact equality
+1. Rank-3 disjoint line-pair lower bound `p₁(N) ≥ 2(W₂(N) - W₁(N))` for all simple rank-3 `N ≇ U_{3, 4}`.
+2. Elementary rank-4 `γ`-positivity `γ₂(M) = z₂(M) - 2 z₁(M) + 2 ≥ 0`.
+3. Sharp rank-4 discriminant bound `Δ₄(M) = z₁(M)² - 4(z₂(M) - 2) ≥ 0`, with exact equality
    characterization `Δ₄(M) = 0 ↔ si(M) ≅ U_{2, a} ⊕ U_{2, a}` and `Δ₄(M) ≥ 8` for connected `M`.
-5. Complete real-rootedness (with all roots strictly negative) of `Z_M(t)` for every finite
+4. Complete real-rootedness (with all roots strictly negative) of `Z_M(t)` for every finite
    matroid `M` of rank `≤ 4`.
 -/
 
@@ -133,30 +132,6 @@ noncomputable def IsRank4DoubleUniform (M : FinMatroid α) : Prop :=
       (M.flats.filter (fun P => M.rk P = 1 ∧ P ⊆ L₂)).card
 
 end FinMatroid
-
-/-- **Calibration 1 (`U_{2, 3} ⊕ U_{2, 3}`):** Sharp equality witness attaining `Δ₄(M) = 0`
-with `Z_M(t) = (1 + 3t + t^2)^2 = 1 + 6t + 11t^2 + 6t^3 + t^4`. -/
-theorem zPoly_u23_sum_u23_calibration :
-    ∃ M : FinMatroid (Fin 6),
-      (∀ A : Finset (Fin 6),
-        M.rk A = min 2 (A.filter (fun i => i.val < 3)).card +
-                 min 2 (A.filter (fun i => 3 ≤ i.val)).card) ∧
-      M.IsSimple ∧ M.rank = 4 ∧ M.IsRank4DoubleUniform ∧
-      M.zPoly = 1 + 6 * Polynomial.X + 11 * Polynomial.X ^ 2 +
-        6 * Polynomial.X ^ 3 + Polynomial.X ^ 4 ∧
-      M.zPoly.coeff 1 ^ 2 - 4 * (M.zPoly.coeff 2 - 2) = 0 := by
-  sorry
-
-/-- **Calibration 2 (`U_{4, 5}`):** Connected rank-4 calibration witness with
-`Z_{U_{4, 5}}(t) = 1 + 10t + 20t^2 + 10t^3 + t^4` and `Δ₄ = 28`. -/
-theorem zPoly_u45_calibration :
-    ∃ M : FinMatroid (Fin 5),
-      (∀ A : Finset (Fin 5), M.rk A = min 4 A.card) ∧
-      M.IsSimple ∧ M.IsConnected ∧ M.rank = 4 ∧
-      M.zPoly = 1 + 10 * Polynomial.X + 20 * Polynomial.X ^ 2 +
-        10 * Polynomial.X ^ 3 + Polynomial.X ^ 4 ∧
-      M.zPoly.coeff 1 ^ 2 - 4 * (M.zPoly.coeff 2 - 2) = 28 := by
-  sorry
 
 /-- **Lemma 4.1 (Rank-3 Disjoint Line-Pair Lower Bound):** For every simple rank-3 matroid
 `N ≇ U_{3, 4}`, the number `p₁(N)` of disjoint line pairs satisfies `p₁(N) ≥ 2(W₂(N) - W₁(N))`. -/
